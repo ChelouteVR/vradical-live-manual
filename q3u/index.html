@@ -48,7 +48,7 @@
     <main>
       <p class="eyebrow">Chapter 1 · KanDao QooCam 3 Ultra</p>
       <h1>Live and VR webcam with the QooCam 3 Ultra</h1>
-      <p class="lead">With VRadical installed, the QooCam 3 Ultra goes live on its own: no phone, no computer. Select the Live mode, press REC, type your server once, and the camera streams in VR180, VR135 or Fisheye with its horizon kept level. Plugged into a computer, it also becomes a VR webcam for OBS.</p>
+      <p class="lead">With VRadical installed, the QooCam 3 Ultra goes live on its own: no phone, no computer. Select the Live mode, press REC, type your server once, and the camera streams in VR180, VR135 or Fisheye with its horizon kept level. On the same network as a computer, it also becomes a VR webcam for OBS.</p>
 
       <h2 id="overview">What you can do</h2>
       <div class="cards">
@@ -58,7 +58,7 @@
         </div>
         <div class="card">
           <h3>VR webcam for OBS</h3>
-          <p>The camera feeds OBS Studio over its USB cable (or Wi-Fi). Add overlays, scenes and audio in OBS, then stream or record from the computer.</p>
+          <p>The camera feeds OBS Studio over Wi-Fi (or its USB cable). Add overlays, scenes and audio in OBS, then stream or record from the computer.</p>
         </div>
         <div class="card">
           <h3>With the VRadical app</h3>
@@ -71,7 +71,7 @@
         <li><strong>A QooCam 3 Ultra on firmware V1.1.6.6</strong> with the <strong>VRadical camera software 0.4.1 or later</strong>. The VRadical Q3U Installer for macOS and Windows installs it in a few minutes over USB, and can restore the factory software at any time.</li>
         <li><strong>A microSD card</strong> in the camera.</li>
         <li><strong>For a Live:</strong> a Wi-Fi network with Internet access, and the <strong>server address</strong> and <strong>stream key</strong> given by your platform (for example in YouTube Studio, “Go live” → “Stream”).</li>
-        <li><strong>For the VR webcam:</strong> a computer (macOS or Windows) with <a href="https://obsproject.com/">OBS Studio</a>, and a USB <em>data</em> cable (a charge-only cable will not work).</li>
+        <li><strong>For the VR webcam:</strong> a computer (macOS or Windows) with <a href="https://obsproject.com/">OBS Studio</a>, on the same Wi-Fi network as the camera.</li>
         <li><strong>Power:</strong> a Live uses a lot of power. For long sessions, keep the camera on a USB charger.</li>
       </ul>
       <div class="callout">
@@ -204,39 +204,32 @@
       </div>
 
       <h2 id="webcam">VR webcam for OBS</h2>
-      <p>The camera can feed OBS Studio directly. It sends the VR picture over its USB cable (or over Wi-Fi) as a network stream that OBS reads as a Media Source.</p>
+      <p>The camera can feed OBS Studio directly over Wi-Fi: no cable and no extra software. OBS reads the VR picture as a Media Source, with the camera's address.</p>
 
       <h3>1. Turn on Webcam VR on the camera</h3>
       <ol class="steps">
-        <li>Open the camera settings, then <strong>USB</strong>, and choose <strong>Webcam VR</strong>. The camera keeps charging over USB.</li>
-        <li>Select the <strong>VRadical Live</strong> mode and a Live resolution (4K | 30p runs coolest). The camera shows the address OBS can use over Wi-Fi: <strong>Webcam VR · OBS: http://192.168.1.110:38558</strong>.</li>
+        <li>Connect the camera to the <strong>same Wi-Fi network as the computer</strong> (see <a href="#wifi">Connect to Wi-Fi</a>).</li>
+        <li>Open the camera settings, then <strong>USB</strong>, and choose <strong>Webcam VR</strong>. Despite its place in the USB settings, this choice is what opens the picture to OBS: no cable is needed.</li>
+        <li>Select the <strong>VRadical Live</strong> mode and a Live resolution (4K | 30p runs coolest). The camera shows the address to type in OBS, for example <strong>Webcam VR · OBS: http://192.168.1.110:38558</strong>.</li>
       </ol>
       <figure class="screen">
         <img src="img/usb-webcam.png" alt="Camera USB settings with the Webcam VR choice" width="640" height="320">
         <figcaption>Settings → USB → Webcam VR.</figcaption>
       </figure>
-      <div class="callout">
-        <span class="callout-title">USB debugging</span>
-        <p>The USB link uses the camera's USB debugging, which is allowed while an empty file named <code>MACHINE_DEBUG</code> sits at the root of the camera's microSD card. The VRadical Q3U Installer explains how to add it.</p>
-      </div>
 
-      <h3>2. Keep the USB link open on the computer</h3>
-      <p>Open the helper that comes with the VRadical Q3U Installer and leave its window open while you use OBS:</p>
-      <ul>
-        <li>macOS: <code>Q3U-Webcam.command</code></li>
-        <li>Windows: <code>Q3U-Webcam-Windows.cmd</code></li>
-      </ul>
-      <p>It finds the camera on USB and makes it reachable at <code>http://127.0.0.1:38558</code>. It installs nothing and changes no camera setting.</p>
-
-      <h3>3. Add the camera to OBS (once)</h3>
+      <h3>2. Add the camera to OBS (once)</h3>
       <ol class="steps">
         <li>In OBS, <strong>Sources → + → Media Source</strong>, name it “QooCam 3 Ultra”.</li>
         <li>Untick <strong>Local File</strong>.</li>
-        <li><strong>Input:</strong> <code>http://127.0.0.1:38558/vr180</code> (or <code>/vr135</code>, <code>/fisheye</code>; see below).</li>
+        <li><strong>Input:</strong> the address shown by the camera followed by <code>/vr180</code>, for example <code>http://192.168.1.110:38558/vr180</code> (or <code>/vr135</code>, <code>/fisheye</code>; see below).</li>
         <li><strong>Input Format:</strong> <code>mpegts</code>.</li>
         <li><strong>Network Buffering:</strong> 1 MB. <strong>Reconnect Delay:</strong> 2 s.</li>
         <li>Press OK. The camera starts streaming within a few seconds and shows <strong>Webcam VR on · 4K30 · VR180</strong>.</li>
       </ol>
+      <div class="callout warn">
+        <span class="callout-title">macOS: allow OBS on the local network</span>
+        <p>The first time, macOS asks whether OBS may find and connect to devices on your local network: click <strong>Allow</strong>. If you clicked “Don't Allow”, or if OBS stays black while the camera shows its address, open <strong>System Settings → Privacy &amp; Security → Local Network</strong>, turn on <strong>OBS</strong>, then restart OBS.</p>
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Input address</th><th>Picture</th></tr></thead>
@@ -250,7 +243,7 @@
       </div>
       <p>6K | 50p always sends VR135, whatever the address.</p>
 
-      <h3>4. Set the OBS canvas to the camera's picture</h3>
+      <h3>3. Set the OBS canvas to the camera's picture</h3>
       <p>In <strong>Settings → Video</strong>, set <strong>Base</strong> and <strong>Output</strong> resolution to the size of the picture, and <strong>FPS</strong> to the camera's frame rate (30, 50 or 60). Then right-click the source → <strong>Transform → Fit to screen</strong>.</p>
       <div class="table-wrap">
         <table>
@@ -271,14 +264,24 @@
         <li>Press <kbd>REC</kbd> on the camera to pause the webcam (<em>Webcam VR stopped</em>): OBS waits. Press REC again to resume.</li>
         <li>To change the resolution, pause with REC, choose the new resolution, press REC again, and set the OBS canvas to the new size.</li>
         <li>After a heat stop (<em>Stopped: camera at 85 °C</em>) the webcam also stays stopped until you press REC.</li>
+        <li>If OBS shows no picture one day while it worked before, your router may have given the camera a new address: read it on the camera in the Live mode and correct the source's <strong>Input</strong>. To avoid this, reserve the camera's address in your router's settings.</li>
         <li>When you are done, choose another USB mode on the camera.</li>
       </ul>
 
-      <h3>Over Wi-Fi instead of USB</h3>
-      <p>Without a cable, use the address the camera shows in the Live mode, for example <code>http://192.168.1.110:38558/vr180</code>, with the same settings. Wi-Fi is less steady than USB; keep the computer on a cable to the router if you can.</p>
+      <h3>For a steady picture</h3>
+      <p>The webcam stream is richer than a Live: 20 to 40 Mbit/s. Keep the camera close to the router on 5 GHz, and the computer on a cable to the router if you can. If the picture still stutters, use the USB cable instead.</p>
+
+      <h3>Over USB (steadier)</h3>
+      <p>For the steadiest picture, the stream can go through the camera's USB data cable instead of Wi-Fi:</p>
+      <ol class="steps">
+        <li>USB debugging must be allowed on the camera: an empty file named <code>MACHINE_DEBUG</code> must sit at the root of its microSD card. The VRadical Q3U Installer explains how to add it.</li>
+        <li>Connect the camera to the computer with a USB <em>data</em> cable (a charge-only cable will not work) and keep <strong>Webcam VR</strong> selected.</li>
+        <li>Open the helper that comes with the VRadical Q3U Installer and leave its window open while you use OBS: <code>Q3U-Webcam.command</code> on macOS, <code>Q3U-Webcam-Windows.cmd</code> on Windows. It installs nothing and changes no camera setting.</li>
+        <li>In the OBS source, use <code>http://127.0.0.1:38558/vr180</code> as <strong>Input</strong> instead of the camera's address. This address does not need the macOS Local Network permission.</li>
+      </ol>
       <div class="callout warn">
         <span class="callout-title">Privacy</span>
-        <p>While Webcam VR is selected, anyone on the same Wi-Fi network can open the camera's picture with this address. Choose another USB mode when you do not use it.</p>
+        <p>While Webcam VR is selected, anyone on the same Wi-Fi network can open the camera's picture with its address. Choose another USB mode when you do not use it.</p>
       </div>
 
       <h2 id="obs-stream">Stream through OBS</h2>
