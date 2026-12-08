@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="QooCam 3 Ultra with VRadical: the 85 °C heat stop and what each camera message means.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRadical Live">
+  <meta property="og:title" content="Heat and camera messages — QooCam 3 Ultra — VRadical Live">
+  <meta property="og:url" content="https://live.vradical.app/q3u/help.html">
+  <meta property="og:image" content="https://live.vradical.app/assets/vradical-live-icon.png">
+  <link rel="canonical" href="https://live.vradical.app/q3u/help.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <title>Heat and camera messages — QooCam 3 Ultra — VRadical Live</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">VRadical Live</a>
+    <nav class="site-nav" aria-label="Guides">
+      <a href="./">QooCam 3 Ultra</a>
+      <a href="live.html">Go live from the camera</a><a href="settings.html">Live settings explained</a><a href="webcam.html">VR webcam for OBS</a><a href="help.html" aria-current="page">Heat and camera messages</a>
+    </nav>
+  </header>
+  <main class="page">
+    <a class="back" href="./">← QooCam 3 Ultra guides</a>
+    <h1><span class="num-badge">4</span>Heat and camera messages</h1>
+
+    <section class="panel">
+      <h2>Heat</h2>
+      <p class="sub">A Live keeps both sensors and the encoder busy without a break. The camera protects itself:</p>
+      <div class="heat">
+        <div><strong>80 °C</strong>the temperature on the screen turns red</div>
+        <div class="hot"><strong>85 °C</strong>for 10 s: the camera stops the Live or the webcam</div>
+        <div><strong>&lt; 80 °C</strong>needed to start again</div>
+      </div>
+      <p class="note"><b>The reading drops fast</b> once streaming stops, but the camera body stays hot and the next Live reaches 85 °C sooner. Let it cool a few minutes, or switch to 4K | 30p.</p>
+      <p class="note"><b>To stream longer:</b> 4K | 30p, VR135 rather than VR180, no case, no direct sun, and a small fan pointed at the camera.</p>
+    </section>
+
+    <section class="panel" id="messages">
+      <h2>Camera messages</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td class="msg">Connect the camera to Wi-Fi (…) to go live</td><td>Connect the camera to a Wi-Fi network with Internet.</td></tr>
+          <tr><td class="msg">For Live, select 4K 30p or 60p, 6K 30p or 50p, or 8K 30p</td><td>Choose one of the five Live resolutions.</td></tr>
+          <tr><td class="msg">Invalid address: rtmp:// or rtmps://, application and stream key</td><td>Check the server URL and the key.</td></tr>
+          <tr><td class="msg">Upload too slow for 6K50: 4.2 Mbps measured, 8 Mbps needed</td><td>Move closer to the router or choose a lower resolution.</td></tr>
+          <tr><td class="msg">Network test failed. Try again.</td><td>Check the Internet connection, press REC again.</td></tr>
+          <tr><td class="msg">Camera date and time are wrong: secure connection refused</td><td>Wait a minute on Wi-Fi, or set the date and time.</td></tr>
+          <tr><td class="msg">Cannot connect to the server</td><td>Check the URL, the port, and that the server is running.</td></tr>
+          <tr><td class="msg">The server refused the stream (…)</td><td>Check the key; on some platforms, create the live event first.</td></tr>
+          <tr><td class="msg">Connection lost: reconnecting…</td><td>Nothing: the Live resumes on its own.</td></tr>
+          <tr><td class="msg">Live interrupted: connection lost</td><td>No network for 60 s. Check the Wi-Fi, press REC.</td></tr>
+          <tr><td class="msg">Live is busy (phone session or recovery in progress)</td><td>Stop the Live in the VRadical app, or wait a few seconds.</td></tr>
+          <tr><td class="msg">Stopped: camera at 85 °C, let it cool</td><td>Let the camera cool, see above.</td></tr>
+          <tr><td class="msg">Camera too hot (83 °C): wait until it is below 80 °C</td><td>Wait until the temperature turns white.</td></tr>
+          <tr><td class="msg">OBS is waiting: select the Live mode</td><td>Select the VRadical Live mode and a resolution.</td></tr>
+          <tr><td class="msg">Webcam VR stopped</td><td>Press REC to resume.</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>Good to know</h2>
+      <div class="cards3">
+        <div><b>11 languages</b>The Live screens follow the camera's language.</div>
+        <div><b>No copy on the card</b>A Live is not recorded on the microSD card: record it on your platform or in OBS.</div>
+        <div><b>Recording unchanged</b>The Video mode records as before. Only the Live mode turns REC into a Live.</div>
+        <div><b>Factory software</b>The VRadical Q3U Installer restores it at any time; settings and files are kept.</div>
+      </div>
+    </section>
+
+    <nav class="pager"><a href="webcam.html"><small>← Previous</small>VR webcam for OBS</a><a class="next" href="./"><small>Done →</small>All QooCam 3 Ultra guides</a></nav>
+  </main>
+  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra, VRadical camera software 0.4.1. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
+</body>
+</html>

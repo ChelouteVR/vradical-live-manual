@@ -4,332 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Step-by-step guide: live stream from the KanDao QooCam 3 Ultra with VRadical (RTMP/RTMPS, VR180, VR135, Fisheye, level horizon) and use it as a VR webcam in OBS.">
+  <meta name="description" content="VRadical Live on the KanDao QooCam 3 Ultra: go live in VR180, VR135 or Fisheye straight from the camera, or use it as a VR webcam in OBS.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="VRadical Live">
-  <meta property="og:title" content="QooCam 3 Ultra — VRadical Live guide">
+  <meta property="og:title" content="QooCam 3 Ultra — QooCam 3 Ultra — VRadical Live">
   <meta property="og:url" content="https://live.vradical.app/q3u/">
   <meta property="og:image" content="https://live.vradical.app/assets/vradical-live-icon.png">
   <link rel="canonical" href="https://live.vradical.app/q3u/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="stylesheet" href="../assets/site.css">
-  <title>QooCam 3 Ultra — VRadical Live guide</title>
+  <title>QooCam 3 Ultra — QooCam 3 Ultra — VRadical Live</title>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="../"><img src="../assets/favicon.png" alt="">VRadical Live</a>
     <nav class="site-nav" aria-label="Guides">
       <a href="./" aria-current="page">QooCam 3 Ultra</a>
+      <a href="live.html">Go live from the camera</a><a href="settings.html">Live settings explained</a><a href="webcam.html">VR webcam for OBS</a><a href="help.html">Heat and camera messages</a>
     </nav>
   </header>
+  <main class="page">
+    
+    <h1>QooCam 3 Ultra</h1>
 
-  <div class="layout">
-    <nav class="toc" aria-label="Contents">
-      <p>QooCam 3 Ultra</p>
-      <ol>
-        <li><a href="#overview">What you can do</a></li>
-        <li><a href="#before">Before you start</a></li>
-        <li><a href="#wifi">Connect to Wi-Fi</a></li>
-        <li><a href="#live-mode">Select the Live mode</a></li>
-        <li><a href="#resolution">Choose the resolution</a></li>
-        <li><a href="#setup">Set up the Live</a></li>
-        <li><a href="#on-air">Go on air</a></li>
-        <li><a href="#during">During the Live</a></li>
-        <li><a href="#stop">Stop the Live</a></li>
-        <li><a href="#heat">Heat and the 85 °C stop</a></li>
-        <li><a href="#webcam">VR webcam for OBS</a></li>
-        <li><a href="#obs-stream">Stream through OBS</a></li>
-        <li><a href="#app">With the VRadical app</a></li>
-        <li><a href="#messages">Camera messages</a></li>
-        <li><a href="#faq">Good to know</a></li>
-      </ol>
-    </nav>
+    <p class="lead">Stream live in VR straight from the camera, no phone needed, or use it as a VR webcam in OBS.</p>
+    <div class="shot"><img src="img/on-air.png" alt="QooCam 3 Ultra on air with the LIVE VR180 badge" width="640" height="320"><span class="chip" style="left:60.9%;top:27.2%">On air in VR180</span></div>
+    <h2 style="margin-top:34px">You need</h2>
+    <div class="needs">
+      <div><b>VRadical 0.4.1</b>on a QooCam 3 Ultra with firmware V1.1.6.6, installed with the VRadical Q3U Installer.</div>
+      <div><b>Wi-Fi with Internet</b>preferably 5 GHz. Upload: 3 Mbit/s for 4K, up to 11 Mbit/s for 8K.</div>
+      <div><b>A USB charger</b>a Live uses a lot of power: keep the camera plugged in for long sessions.</div>
+    </div>
+    <h2 style="margin-top:34px">Guides</h2>
+    <div class="guides">
+      <a class="guide" href="live.html"><span class="num-badge">1</span><div><h3>Go live from the camera</h3><p>Live mode, server, Start: on air in five steps.</p></div></a>
+      <a class="guide" href="settings.html"><span class="num-badge">2</span><div><h3>Live settings explained</h3><p>Resolutions, VR180, VR135 or Fisheye, sound, network.</p></div></a>
+      <a class="guide" href="webcam.html"><span class="num-badge">3</span><div><h3>VR webcam for OBS</h3><p>The camera as a VR source in OBS, over Wi-Fi.</p></div></a>
+      <a class="guide" href="help.html"><span class="num-badge">4</span><div><h3>Heat and camera messages</h3><p>The 85 °C stop, and what each message means.</p></div></a>
+    </div>
+    <p class="note"><b>With the VRadical app:</b> the app can also run the Live from your phone or headset, with a VR preview. Keep the camera on its capture screen and start and stop from the app.</p>
 
-    <main>
-      <p class="eyebrow">Chapter 1 · KanDao QooCam 3 Ultra</p>
-      <h1>Live and VR webcam with the QooCam 3 Ultra</h1>
-      <p class="lead">With VRadical installed, the QooCam 3 Ultra goes live on its own: no phone, no computer. Select the Live mode, press REC, type your server once, and the camera streams in VR180, VR135 or Fisheye with its horizon kept level. On the same network as a computer, it also becomes a VR webcam for OBS.</p>
-
-      <h2 id="overview">What you can do</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Live from the camera</h3>
-          <p>RTMP or RTMPS straight from the camera over Wi-Fi, to YouTube, Twitch, a VR platform or your own server. 4K, 6K or 8K.</p>
-        </div>
-        <div class="card">
-          <h3>VR webcam for OBS</h3>
-          <p>The camera feeds OBS Studio over Wi-Fi (or its USB cable). Add overlays, scenes and audio in OBS, then stream or record from the computer.</p>
-        </div>
-        <div class="card">
-          <h3>With the VRadical app</h3>
-          <p>The VRadical app connects to the camera and runs the Live from your phone or headset, with the preview in VR.</p>
-        </div>
-      </div>
-
-      <h2 id="before">Before you start</h2>
-      <ul>
-        <li><strong>A QooCam 3 Ultra on firmware V1.1.6.6</strong> with the <strong>VRadical camera software 0.4.1 or later</strong>. The VRadical Q3U Installer for macOS and Windows installs it in a few minutes over USB, and can restore the factory software at any time.</li>
-        <li><strong>A microSD card</strong> in the camera.</li>
-        <li><strong>For a Live:</strong> a Wi-Fi network with Internet access, and the <strong>server address</strong> and <strong>stream key</strong> given by your platform (for example in YouTube Studio, “Go live” → “Stream”).</li>
-        <li><strong>For the VR webcam:</strong> a computer (macOS or Windows) with <a href="https://obsproject.com/">OBS Studio</a>, on the same Wi-Fi network as the camera.</li>
-        <li><strong>Power:</strong> a Live uses a lot of power. For long sessions, keep the camera on a USB charger.</li>
-      </ul>
-      <div class="callout">
-        <span class="callout-title">Upload speed</span>
-        <p>The camera measures your upload before each Live and uses 80 % of it, up to 15 Mbit/s of video in 4K and 10 Mbit/s in 6K and 8K. It needs at least 3 Mbit/s of upload for 4K | 30p, 4 for 4K | 60p, 6 for 6K | 30p, 8 for 6K | 50p and 11 for 8K | 30p. For the best quality, plan about 20 Mbit/s in 4K and 13 Mbit/s in 6K and 8K.</p>
-      </div>
-
-      <h2 id="wifi">Connect the camera to Wi-Fi</h2>
-      <ol class="steps">
-        <li>On the camera, open the settings and choose <strong>Wi-Fi</strong>.</li>
-        <li>Select your network and type its password.</li>
-        <li>Check that the Wi-Fi icon is shown at the top of the capture screen.</li>
-      </ol>
-      <div class="callout">
-        <span class="callout-title">Tip: a steady 5 GHz channel</span>
-        <p>Prefer a 5 GHz network on channels 36 to 48. On channels 52 to 144 (DFS) the router may switch channel during a Live: the camera reconnects on its own, but your viewers see a pause. Keep the camera within good range of the router.</p>
-      </div>
-
-      <h2 id="live-mode">Select the Live mode</h2>
-      <ol class="steps">
-        <li>On the capture screen, swipe the mode carousel until <strong>VRadical Live</strong> is selected.</li>
-        <li>A small <strong>LIVE</strong> badge appears at the top of the screen: REC now starts a Live instead of a recording.</li>
-      </ol>
-      <figure class="screen">
-        <img src="img/live-mode.png" alt="Camera screen with the VRadical Live mode selected and the LIVE badge" width="640" height="320">
-        <figcaption>The Live mode is selected: the LIVE badge is shown at the top, the Live resolution at the bottom.</figcaption>
-      </figure>
-      <p>To record normally again, swipe back to <strong>Video</strong>: the camera's own modes are unchanged.</p>
-
-      <h2 id="resolution">Choose the resolution</h2>
-      <p>Tap the resolution at the bottom of the screen. In the Live mode the menu only lists the five Live resolutions: tap a resolution on the side to bring it to the centre, then tap the centred one to select it.</p>
-      <figure class="screen">
-        <img src="img/resolutions.png" alt="Resolution menu of the Live mode: 4K 30p, 4K 60p, 6K 30p, 6K 50p, 8K 30p" width="640" height="320">
-        <figcaption>The resolution menu of the Live mode, here centred on 6K | 30p.</figcaption>
-      </figure>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Resolution</th><th>Video</th><th>VR180 / Fisheye picture</th><th>VR135 picture</th><th>Measured in our tests</th></tr></thead>
-          <tbody>
-            <tr><td><strong>4K | 30p</strong></td><td>H.264, up to 15 Mbit/s</td><td>3840 × 1920</td><td>2880 × 1440</td><td>Coolest: 20 min at 61–63 °C. Best for long sessions.</td></tr>
-            <tr><td><strong>4K | 60p</strong></td><td>H.264, up to 15 Mbit/s</td><td>3840 × 1920</td><td>2880 × 1440</td><td>20 min at 75–78 °C. Smooth motion.</td></tr>
-            <tr><td><strong>6K | 30p</strong></td><td>HEVC, up to 10 Mbit/s</td><td>5760 × 2880</td><td>4320 × 2160</td><td>20 min at 73–75 °C.</td></tr>
-            <tr><td><strong>6K | 50p</strong></td><td>HEVC, up to 10 Mbit/s</td><td>VR135 only</td><td>4320 × 2160</td><td>Warmest: 40 min peaking at 78 °C in a cool room; in a warm room, about 20 min before the 85 °C stop.</td></tr>
-            <tr><td><strong>8K | 30p</strong></td><td>HEVC, up to 10 Mbit/s</td><td>7680 × 4320 (picture 7680 × 3840 between two thin black bands)</td><td>5760 × 2880</td><td>VR135: 20 min at 80 °C. VR180: 20 min, up to 84 °C.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Durations were measured indoors with the camera on a desk; a warm room, sunlight or a case shorten them. See <a href="#heat">Heat and the 85 °C stop</a>.</p>
-      <div class="callout warn">
-        <span class="callout-title">6K and 8K need an HEVC-capable server</span>
-        <p>4K is sent in H.264, which every RTMP server accepts. 6K and 8K are sent in HEVC over “Enhanced RTMP”: YouTube accepts it, but older servers and some platforms do not. If the platform shows no picture in 6K or 8K, use a 4K resolution.</p>
-      </div>
-
-      <h2 id="setup">Set up the Live</h2>
-      <p>Press <kbd>REC</kbd>. Instead of recording, the camera opens the Live setup screen:</p>
-      <figure class="screen">
-        <img src="img/setup.png" alt="Live setup screen: server URL, stream key, picture choice, camera sound, Cancel and Start" width="640" height="320">
-        <figcaption>The Live setup screen. The title shows the resolution and the network.</figcaption>
-      </figure>
-      <ol class="steps">
-        <li><strong>RTMP(S) server URL.</strong> Tap the field and type the address with the on-screen keyboard. It must start with <code>rtmp://</code> or <code>rtmps://</code>. Examples:
-          <ul>
-            <li>YouTube: <code>rtmps://a.rtmps.youtube.com/live2</code></li>
-            <li>Twitch: <code>rtmp://live.twitch.tv/app</code></li>
-            <li>Your own server: <code>rtmp://192.168.1.20:1935/live</code></li>
-          </ul>
-        </li>
-        <li><strong>Stream key (optional).</strong> Type the key your platform gives you. It is shown as dots. Leave it empty only if the key is already at the end of the URL.</li>
-        <li><strong>Picture.</strong> Choose how the two lenses are sent:
-          <ul>
-            <li><strong>VR180</strong>: the standard VR180 picture, left and right eye side by side, each 180° wide (half-equirectangular). The horizon is kept level.</li>
-            <li><strong>VR135</strong>: the central 135° of each eye, as sharp as VR180 with 56 % of its pixels. A lighter stream that heats the camera less. The horizon is kept level.</li>
-            <li><strong>Fisheye</strong>: the two raw fisheye circles side by side, exactly as the lenses see them, for software that does its own conversion. No horizon correction.</li>
-          </ul>
-        </li>
-        <li><strong>Camera sound.</strong> On: the camera's microphones, in stereo. Off: video only.</li>
-        <li>Press <strong>Start</strong>. <strong>Cancel</strong> closes the screen without going live.</li>
-      </ol>
-      <figure class="screen">
-        <img src="img/setup-6k50.png" alt="Live setup screen in 6K 50p: Fisheye and VR180 greyed out, VR135 selected" width="640" height="320">
-        <figcaption>In 6K | 50p, Fisheye and VR180 are greyed out: this resolution runs in VR135 only, because it heats the camera too fast otherwise.</figcaption>
-      </figure>
-      <p>The camera remembers the server, the key (stored encrypted on the camera), the picture and the sound for the next Live: next time, check them and press Start.</p>
-      <div class="callout">
-        <span class="callout-title">RTMPS and the camera clock</span>
-        <p>A secure <code>rtmps://</code> connection needs the camera's date and time to be right. The camera sets its clock from the Internet each time it joins a Wi-Fi network. If it shows “Camera date and time are wrong”, leave it a minute on Wi-Fi and press REC again, or set the date and time in the camera settings.</p>
-      </div>
-
-      <h2 id="on-air">Go on air</h2>
-      <p>After Start, the camera shows its progress in small notices at the bottom of the screen:</p>
-      <ol class="steps">
-        <li><strong>Measuring upload speed…</strong> for a few seconds, then <strong>Network: 24.1 Mbps · Video: 15 Mbps</strong>: the bitrate chosen from your upload.</li>
-        <li><strong>Connecting to the server…</strong></li>
-        <li><strong>Live on air · 15.0 Mbps</strong>. The badge at the top becomes <strong>● LIVE VR180</strong> (or VR135, FISHEYE) and the orange timer counts the Live's duration.</li>
-      </ol>
-      <p>While the camera is streaming, its screen shows no picture (<em>Current shooting mode preview unavailable</em>): this is normal, the Live is running. Check the picture on your platform or server.</p>
-      <figure class="screen">
-        <img src="img/on-air.png" alt="Camera screen on air with the LIVE VR180 badge" width="640" height="320">
-        <figcaption>On air: the badge names the picture being sent, the timer shows the duration.</figcaption>
-      </figure>
-      <p>If the upload is too slow for the resolution, the camera says so (for example <em>Upload too slow for 6K50: 4.2 Mbps measured, 8 Mbps needed</em>) and does not start: move closer to the router or choose a lower resolution.</p>
-
-      <h2 id="during">During the Live</h2>
-      <ul>
-        <li><strong>Level horizon.</strong> In VR180 and VR135, the camera's built-in motion sensor keeps the horizon level when the camera is tilted sideways, so your viewers do not feel the tilt in their headset.</li>
-        <li><strong>Adaptive bitrate.</strong> If the Wi-Fi slows down, the camera lowers its bitrate to keep the Live running, then raises it again.</li>
-        <li><strong>Lost connection.</strong> If the Wi-Fi drops or the server resets, the camera shows <strong>Connection lost: reconnecting…</strong> and retries for up to 60 seconds, then <strong>Live resumed</strong>. After 60 seconds without network it ends the Live: <em>Live interrupted: connection lost</em>. A refusal by the server is not retried.</li>
-        <li><strong>Temperature.</strong> The processor temperature is shown on the screen; it turns red at 80 °C. See <a href="#heat">Heat</a>.</li>
-        <li>The camera does not record the Live to its microSD card: to keep a copy, record it on your platform or server (or in OBS).</li>
-      </ul>
-
-      <h2 id="stop">Stop the Live</h2>
-      <p>Press <kbd>REC</kbd> again. The camera ends the stream cleanly and shows how long it lasted, for example <strong>Live ended (12:34)</strong>. The badge goes back to <strong>LIVE</strong> and the preview returns: press REC to go live again.</p>
-      <figure class="screen">
-        <img src="img/stopped.png" alt="Camera screen after the Live, with the notice Live ended (0:31)" width="640" height="320">
-        <figcaption>The Live is over: the notice gives its duration.</figcaption>
-      </figure>
-
-      <h2 id="heat">Heat and the 85 °C stop</h2>
-      <p>A live stream keeps both sensors and the video encoder busy without a break, so the camera warms up much more than for a short recording. VRadical protects it:</p>
-      <ol class="steps">
-        <li>From <strong>80 °C</strong> the temperature on the screen turns red.</li>
-        <li>When the camera stays at <strong>85 °C or more for 10 seconds</strong>, it stops the Live (or the VR webcam) by itself and shows <strong>Stopped: camera at 85 °C, let it cool</strong>.</li>
-        <li>While it is still at <strong>80 °C or more</strong>, REC shows <strong>Camera too hot (83 °C): wait until it is below 80 °C</strong> and no Live can start, from the camera, OBS or the app.</li>
-      </ol>
-      <p>The temperature on the screen is the processor's: it drops by about 15 °C within seconds once the camera stops streaming, so you can usually start again almost at once. The body of the camera is still hot, though, so the next Live reaches 85 °C sooner. Let the camera cool for a few minutes, or switch to 4K | 30p, before going live again.</p>
-      <div class="callout ok">
-        <span class="callout-title">To stream longer</span>
-        <p>Choose 4K | 30p for long sessions. In 6K and 8K, VR135 heats less than VR180. Give the camera air: no case, no direct sun, and a small fan pointed at it helps a lot.</p>
-      </div>
-
-      <h2 id="webcam">VR webcam for OBS</h2>
-      <p>The camera can feed OBS Studio directly over Wi-Fi: no cable and no extra software. OBS reads the VR picture as a Media Source, with the camera's address.</p>
-
-      <h3>1. Turn on Webcam VR on the camera</h3>
-      <ol class="steps">
-        <li>Connect the camera to the <strong>same Wi-Fi network as the computer</strong> (see <a href="#wifi">Connect to Wi-Fi</a>).</li>
-        <li>Open the camera settings, then <strong>USB</strong>, and choose <strong>Webcam VR</strong>. Despite its place in the USB settings, this choice is what opens the picture to OBS: no cable is needed.</li>
-        <li>Select the <strong>VRadical Live</strong> mode and a Live resolution (4K | 30p runs coolest). The camera shows the address to type in OBS, for example <strong>Webcam VR · OBS: http://192.168.1.110:38558</strong>.</li>
-      </ol>
-      <figure class="screen">
-        <img src="img/usb-webcam.png" alt="Camera USB settings with the Webcam VR choice" width="640" height="320">
-        <figcaption>Settings → USB → Webcam VR.</figcaption>
-      </figure>
-
-      <h3>2. Add the camera to OBS (once)</h3>
-      <ol class="steps">
-        <li>In OBS, <strong>Sources → + → Media Source</strong>, name it “QooCam 3 Ultra”.</li>
-        <li>Untick <strong>Local File</strong>.</li>
-        <li><strong>Input:</strong> the address shown by the camera followed by <code>/vr180</code>, for example <code>http://192.168.1.110:38558/vr180</code> (or <code>/vr135</code>, <code>/fisheye</code>; see below).</li>
-        <li><strong>Input Format:</strong> <code>mpegts</code>.</li>
-        <li><strong>Network Buffering:</strong> 1 MB. <strong>Reconnect Delay:</strong> 2 s.</li>
-        <li>Press OK. The camera starts streaming within a few seconds and shows <strong>Webcam VR on · 4K30 · VR180</strong>.</li>
-      </ol>
-      <div class="callout warn">
-        <span class="callout-title">macOS: allow OBS on the local network</span>
-        <p>The first time, macOS asks whether OBS may find and connect to devices on your local network: click <strong>Allow</strong>. If you clicked “Don't Allow”, or if OBS stays black while the camera shows its address, open <strong>System Settings → Privacy &amp; Security → Local Network</strong>, turn on <strong>OBS</strong>, then restart OBS.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Input address</th><th>Picture</th></tr></thead>
-          <tbody>
-            <tr><td><code>/vr180</code></td><td>VR180, left and right eye side by side, level horizon.</td></tr>
-            <tr><td><code>/vr135</code></td><td>VR135: the central 135° of each eye, lighter for the same sharpness, level horizon.</td></tr>
-            <tr><td><code>/fisheye</code></td><td>The two raw fisheye circles.</td></tr>
-            <tr><td><code>/</code></td><td>The picture last chosen for a Live on the camera.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>6K | 50p always sends VR135, whatever the address.</p>
-
-      <h3>3. Set the OBS canvas to the camera's picture</h3>
-      <p>In <strong>Settings → Video</strong>, set <strong>Base</strong> and <strong>Output</strong> resolution to the size of the picture, and <strong>FPS</strong> to the camera's frame rate (30, 50 or 60). Then right-click the source → <strong>Transform → Fit to screen</strong>.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Resolution on the camera</th><th>VR180 / Fisheye</th><th>VR135</th><th>Webcam bitrate</th></tr></thead>
-          <tbody>
-            <tr><td>4K | 30p</td><td>3840 × 1920</td><td>2880 × 1440</td><td>20 Mbit/s</td></tr>
-            <tr><td>4K | 60p</td><td>3840 × 1920</td><td>2880 × 1440</td><td>30 Mbit/s</td></tr>
-            <tr><td>6K | 30p</td><td>5760 × 2880</td><td>4320 × 2160</td><td>30 Mbit/s</td></tr>
-            <tr><td>6K | 50p</td><td>—</td><td>4320 × 2160</td><td>40 Mbit/s</td></tr>
-            <tr><td>8K | 30p</td><td>7680 × 4320</td><td>5760 × 2880</td><td>40 Mbit/s</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Start, pause and stop</h3>
-      <ul>
-        <li>The camera starts streaming when OBS connects, and stops 20 seconds after OBS closes the source.</li>
-        <li>Press <kbd>REC</kbd> on the camera to pause the webcam (<em>Webcam VR stopped</em>): OBS waits. Press REC again to resume.</li>
-        <li>To change the resolution, pause with REC, choose the new resolution, press REC again, and set the OBS canvas to the new size.</li>
-        <li>After a heat stop (<em>Stopped: camera at 85 °C</em>) the webcam also stays stopped until you press REC.</li>
-        <li>If OBS shows no picture one day while it worked before, your router may have given the camera a new address: read it on the camera in the Live mode and correct the source's <strong>Input</strong>. To avoid this, reserve the camera's address in your router's settings.</li>
-        <li>When you are done, choose another USB mode on the camera.</li>
-      </ul>
-
-      <h3>For a steady picture</h3>
-      <p>The webcam stream is richer than a Live: 20 to 40 Mbit/s. Keep the camera close to the router on 5 GHz, and the computer on a cable to the router if you can. If the picture still stutters, use the USB cable instead.</p>
-
-      <h3>Over USB (steadier)</h3>
-      <p>For the steadiest picture, the stream can go through the camera's USB data cable instead of Wi-Fi:</p>
-      <ol class="steps">
-        <li>USB debugging must be allowed on the camera: an empty file named <code>MACHINE_DEBUG</code> must sit at the root of its microSD card. The VRadical Q3U Installer explains how to add it.</li>
-        <li>Connect the camera to the computer with a USB <em>data</em> cable (a charge-only cable will not work) and keep <strong>Webcam VR</strong> selected.</li>
-        <li>Open the helper that comes with the VRadical Q3U Installer and leave its window open while you use OBS: <code>Q3U-Webcam.command</code> on macOS, <code>Q3U-Webcam-Windows.cmd</code> on Windows. It installs nothing and changes no camera setting.</li>
-        <li>In the OBS source, use <code>http://127.0.0.1:38558/vr180</code> as <strong>Input</strong> instead of the camera's address. This address does not need the macOS Local Network permission.</li>
-      </ol>
-      <div class="callout warn">
-        <span class="callout-title">Privacy</span>
-        <p>While Webcam VR is selected, anyone on the same Wi-Fi network can open the camera's picture with its address. Choose another USB mode when you do not use it.</p>
-      </div>
-
-      <h2 id="obs-stream">Stream through OBS</h2>
-      <p>With the camera in OBS, you can add titles, scenes and music, then stream from the computer:</p>
-      <ol class="steps">
-        <li>In <strong>Settings → Stream</strong>, choose your service (for example YouTube) and paste your stream key.</li>
-        <li>In <strong>Settings → Output</strong>, choose the encoder and bitrate for the platform: HEVC (H.265) or AV1 if the platform accepts them, otherwise H.264 with a higher bitrate.</li>
-        <li>Press <strong>Start Streaming</strong>. The heat limit still applies: the camera works as hard as for a Live from the camera.</li>
-      </ol>
-      <p>How the platform shows the picture (flat, 180° or 3D) depends on the platform and its stream settings: check its VR180 instructions.</p>
-
-      <h2 id="app">With the VRadical app</h2>
-      <p>The VRadical app can also connect to the camera over Wi-Fi and run the Live from your phone or headset, with its own settings and a VR preview. In that case the app drives the camera: keep the camera on its capture screen and start and stop the Live from the app. The same 85 °C protection applies.</p>
-
-      <h2 id="messages">Camera messages</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead>
-          <tbody>
-            <tr><td class="msg">Connect the camera to Wi-Fi (…) to go live</td><td>No Wi-Fi network with Internet.</td><td>Connect the camera to Wi-Fi in its settings.</td></tr>
-            <tr><td class="msg">For Live, select 4K 30p or 60p, 6K 30p or 50p, or 8K 30p</td><td>The selected resolution cannot be streamed.</td><td>Choose a Live resolution.</td></tr>
-            <tr><td class="msg">Invalid address: rtmp:// or rtmps://, application and stream key</td><td>The server URL is incomplete.</td><td>Check the URL and the key.</td></tr>
-            <tr><td class="msg">Upload too slow for 6K50: 4.2 Mbps measured, 8 Mbps needed</td><td>Your upload is too slow for this resolution.</td><td>Move closer to the router or choose a lower resolution.</td></tr>
-            <tr><td class="msg">Network test failed. Try again.</td><td>The upload test could not finish.</td><td>Check the Internet connection and press REC again.</td></tr>
-            <tr><td class="msg">Camera date and time are wrong: secure connection refused</td><td>RTMPS needs the right date and time.</td><td>Leave the camera a minute on Wi-Fi (it sets its clock from the Internet) or set the date and time.</td></tr>
-            <tr><td class="msg">Cannot connect to the server</td><td>The server did not answer.</td><td>Check the URL, the port and that the server is running.</td></tr>
-            <tr><td class="msg">The server refused the stream (…)</td><td>The server rejected the key or the stream.</td><td>Check the stream key; on some platforms, create or start the live event first.</td></tr>
-            <tr><td class="msg">Connection lost: reconnecting…</td><td>The network dropped; the camera retries for 60 s.</td><td>Nothing; the Live resumes on its own (“Live resumed”).</td></tr>
-            <tr><td class="msg">Live interrupted: connection lost</td><td>No network for 60 s.</td><td>Check the Wi-Fi, then press REC to go live again.</td></tr>
-            <tr><td class="msg">Live is busy (phone session or recovery in progress)</td><td>The VRadical app is using the camera, or the camera is restoring its settings after an interrupted app Live.</td><td>Stop the Live in the app, or open the app once and wait a few seconds.</td></tr>
-            <tr><td class="msg">Stopped: camera at 85 °C, let it cool</td><td>The heat limit stopped the Live or the webcam.</td><td>Let the camera cool below 80 °C; see <a href="#heat">Heat</a>.</td></tr>
-            <tr><td class="msg">Camera too hot (83 °C): wait until it is below 80 °C</td><td>The camera is still cooling after a heat stop.</td><td>Wait until the temperature turns white.</td></tr>
-            <tr><td class="msg">OBS is waiting: select the Live mode</td><td>OBS is asking for the picture but the camera is not in the Live mode.</td><td>Select the VRadical Live mode and a Live resolution.</td></tr>
-            <tr><td class="msg">Webcam VR stopped</td><td>REC paused the webcam, or OBS left.</td><td>Press REC to resume.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 id="faq">Good to know</h2>
-      <ul>
-        <li><strong>Languages.</strong> The Live screens and messages follow the camera's language: English, French, Spanish, German, Italian, Russian, Turkish, Japanese, Korean, and Simplified and Traditional Chinese.</li>
-        <li><strong>Recording.</strong> The Video mode and the camera's own recording work as before. Only the VRadical Live mode turns REC into a Live.</li>
-        <li><strong>Calibration.</strong> VR180 and VR135 use the camera's own lens calibration.</li>
-        <li><strong>Back to the factory software.</strong> The VRadical Q3U Installer restores the original camera software at any time; your settings, calibration and microSD files are kept.</li>
-      </ul>
-    </main>
-  </div>
-
-  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra chapter, VRadical camera software 0.4.1. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
+    
+  </main>
+  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra, VRadical camera software 0.4.1. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
 </body>
 </html>

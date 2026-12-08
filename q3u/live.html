@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Step by step: start a VR live stream from the QooCam 3 Ultra to YouTube, Twitch or your own RTMP server.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRadical Live">
+  <meta property="og:title" content="Go live from the camera — QooCam 3 Ultra — VRadical Live">
+  <meta property="og:url" content="https://live.vradical.app/q3u/live.html">
+  <meta property="og:image" content="https://live.vradical.app/assets/vradical-live-icon.png">
+  <link rel="canonical" href="https://live.vradical.app/q3u/live.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <title>Go live from the camera — QooCam 3 Ultra — VRadical Live</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">VRadical Live</a>
+    <nav class="site-nav" aria-label="Guides">
+      <a href="./">QooCam 3 Ultra</a>
+      <a href="live.html" aria-current="page">Go live from the camera</a><a href="settings.html">Live settings explained</a><a href="webcam.html">VR webcam for OBS</a><a href="help.html">Heat and camera messages</a>
+    </nav>
+  </header>
+  <main class="page">
+    <a class="back" href="./">← QooCam 3 Ultra guides</a>
+    <h1><span class="num-badge">1</span>Go live from the camera</h1>
+
+    <section class="panel">
+      <h2>On air in five steps</h2>
+      <p class="sub">Connect the camera to Wi-Fi first (camera settings → Wi-Fi). Then:</p>
+      <div class="step"><h3><span class="n">1</span>Select the Live mode</h3><p>Swipe the mode carousel to <strong>VRadical Live</strong>.</p><div class="shot"><img src="img/live-mode.png" alt="Capture screen in the Live mode" width="640" height="320"><span class="pin" style="left:56.6%;top:27.2%">1</span><span class="pin" style="left:62.5%;top:86.2%">2</span><span class="pin" style="left:73.4%;top:20.6%">3</span><span class="pin" style="left:59.1%;top:10.6%">4</span></div><ol class="legend"><li><b class="k">1</b><span><strong>LIVE</strong> badge: REC now starts a Live.</span></li><li><b class="k">2</b><span>The Live resolution.</span></li><li><b class="k">3</b><span>Wi-Fi connected.</span></li><li><b class="k">4</b><span>Camera temperature.</span></li></ol></div>
+      <div class="step"><h3><span class="n">2</span>Choose the resolution</h3><p>Tap the resolution, bring the one you want to the centre, tap it again.</p><div class="shot"><img src="img/resolutions.png" alt="Resolution menu of the Live mode" width="640" height="320"><span class="chip" style="left:50.0%;top:61.2%">Tap to select</span><span class="chip" style="left:82.8%;top:59.4%">Tap to move</span></div><p class="note"><b>Not sure?</b> 4K | 30p for long Lives, 6K or 8K for the sharpest picture. See <a href="settings.html">Live settings explained</a>.</p></div>
+      <div class="step"><h3><span class="n">3</span>Press REC and fill in the Live screen</h3><p>Type it once: the camera remembers everything for next time.</p><div class="shot"><img src="img/setup.png" alt="Live setup screen" width="640" height="320"><span class="pin" style="left:97.8%;top:30.6%">1</span><span class="pin" style="left:97.8%;top:52.5%">2</span><span class="pin" style="left:43.1%;top:68.1%">3</span><span class="pin" style="left:68.8%;top:68.1%">4</span><span class="pin" style="left:81.9%;top:3.8%">5</span></div><ol class="legend"><li><b class="k">1</b><span><strong>Server URL</strong> from your platform, starting with <code>rtmp://</code> or <code>rtmps://</code>.</span></li><li><b class="k">2</b><span><strong>Stream key</strong> from your platform.</span></li><li><b class="k">3</b><span><strong>Picture:</strong> VR180, VR135 or Fisheye.</span></li><li><b class="k">4</b><span><strong>Camera sound</strong> on or off.</span></li><li><b class="k">5</b><span><strong>Start.</strong></span></li></ol><details><summary>Server addresses</summary><div><ul><li>YouTube: <code>rtmps://a.rtmps.youtube.com/live2</code> (key: YouTube Studio → Go live → Stream)</li><li>Twitch: <code>rtmp://live.twitch.tv/app</code></li><li>Your own server: <code>rtmp://192.168.1.20:1935/live</code></li></ul></div></details></div>
+      <div class="step"><h3><span class="n">4</span>You are on air</h3><p>The camera measures your upload, connects, then shows <strong>Live on air</strong>.</p><div class="shot"><img src="img/on-air.png" alt="Camera on air" width="640" height="320"><span class="pin" style="left:60.9%;top:27.2%">1</span><span class="pin" style="left:66.9%;top:78.1%">2</span></div><ol class="legend"><li><b class="k">1</b><span>The badge names the picture sent: <strong>● LIVE VR180</strong>, VR135 or FISHEYE.</span></li><li><b class="k">2</b><span>Progress notices; then the orange timer counts the Live.</span></li></ol><p class="note">The screen shows no picture while streaming (<em>preview unavailable</em>): this is normal.</p></div>
+      <div class="step"><h3><span class="n">5</span>Stop</h3><p>Press <strong>REC</strong>. The camera ends the Live and shows its duration.</p><div class="shot"><img src="img/stopped.png" alt="Camera after the Live: Live ended (0:31)" width="640" height="320"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>Is it working?</h2>
+      <ul class="check"><li>The badge shows <strong>● LIVE VR180</strong> (or VR135, FISHEYE).</li><li>The orange timer counts.</li><li>Your platform or server shows the picture.</li><li>In VR180 and VR135 the horizon stays level when the camera tilts sideways.</li></ul>
+      <p class="note">A message instead? See <a href="help.html#messages">camera messages</a>.</p>
+    </section>
+
+    <nav class="pager"><a href="./"><small>← Back</small>All QooCam 3 Ultra guides</a><a class="next" href="settings.html"><small>Next →</small>Live settings explained</a></nav>
+  </main>
+  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra, VRadical camera software 0.4.1. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
+</body>
+</html>

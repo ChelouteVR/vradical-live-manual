@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Which resolution, picture and network to choose for a QooCam 3 Ultra live stream with VRadical.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRadical Live">
+  <meta property="og:title" content="Live settings explained — QooCam 3 Ultra — VRadical Live">
+  <meta property="og:url" content="https://live.vradical.app/q3u/settings.html">
+  <meta property="og:image" content="https://live.vradical.app/assets/vradical-live-icon.png">
+  <link rel="canonical" href="https://live.vradical.app/q3u/settings.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <title>Live settings explained — QooCam 3 Ultra — VRadical Live</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">VRadical Live</a>
+    <nav class="site-nav" aria-label="Guides">
+      <a href="./">QooCam 3 Ultra</a>
+      <a href="live.html">Go live from the camera</a><a href="settings.html" aria-current="page">Live settings explained</a><a href="webcam.html">VR webcam for OBS</a><a href="help.html">Heat and camera messages</a>
+    </nav>
+  </header>
+  <main class="page">
+    <a class="back" href="./">← QooCam 3 Ultra guides</a>
+    <h1><span class="num-badge">2</span>Live settings explained</h1>
+
+    <section class="panel">
+      <h2>Resolution</h2>
+      <p class="sub">Higher resolutions are sharper but heat the camera more and need more upload.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Resolution</th><th>Upload needed</th><th>Heat</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>4K | 30p</strong></td><td>3 Mbit/s or more</td><td>Low</td><td>Long Lives</td></tr>
+          <tr><td><strong>4K | 60p</strong></td><td>4 Mbit/s or more</td><td>Medium</td><td>Fast motion</td></tr>
+          <tr><td><strong>6K | 30p</strong></td><td>6 Mbit/s or more</td><td>Medium</td><td>Sharp picture</td></tr>
+          <tr><td><strong>6K | 50p</strong></td><td>8 Mbit/s or more</td><td>High · VR135 only</td><td>Sharp and smooth</td></tr>
+          <tr><td><strong>8K | 30p</strong></td><td>11 Mbit/s or more</td><td>High</td><td>Sharpest picture</td></tr>
+        </tbody></table></div>
+      <p class="note"><b>6K and 8K</b> are sent in HEVC: YouTube accepts it, some servers do not. No picture on your platform? Use 4K.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Picture</h2>
+      <p class="sub">Chosen on the Live screen, before Start.</p>
+      <div class="cards3">
+        <div><b>VR180</b>Left and right eye side by side, 180° each. The standard VR180 picture, horizon kept level.</div>
+        <div><b>VR135</b>The central 135° of each eye: just as sharp, lighter to stream, cooler camera. Horizon kept level.</div>
+        <div><b>Fisheye</b>The two raw lens circles, for software that converts them itself.</div>
+      </div>
+      <div class="step"><h3><span class="n">!</span>6K | 50p runs in VR135 only</h3><p>It would heat the camera too fast otherwise.</p><div class="shot"><img src="img/setup-6k50.png" alt="Live setup in 6K 50p: VR135 only" width="640" height="320"><span class="chip" style="left:34.4%;top:78.1%">VR135 only</span></div></div>
+      <p class="note"><b>Camera sound:</b> the camera's microphones in stereo. Off sends video only.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Network</h2>
+      <div class="cards3">
+        <div><b>Automatic bitrate</b>The camera measures your upload before each Live and uses 80 % of it, up to 15 Mbit/s in 4K and 10 Mbit/s in 6K and 8K.</div>
+        <div><b>5 GHz, channels 36–48</b>Other 5 GHz channels (DFS) may switch during a Live and cause a pause.</div>
+        <div><b>Drops</b>If the Wi-Fi drops, the camera reconnects for up to 60 s and the Live resumes on its own.</div>
+      </div>
+      <details><summary>Secure rtmps:// servers and the camera clock</summary><div><p>A secure connection needs the right date and time. The camera sets its clock from the Internet when it joins Wi-Fi. If it says <em>Camera date and time are wrong</em>, wait a minute on Wi-Fi and press REC again.</p></div></details>
+    </section>
+
+    <nav class="pager"><a href="live.html"><small>← Previous</small>Go live from the camera</a><a class="next" href="webcam.html"><small>Next →</small>VR webcam for OBS</a></nav>
+  </main>
+  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra, VRadical camera software 0.4.1. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Use the QooCam 3 Ultra as a VR180 or VR135 source in OBS Studio over Wi-Fi, with VRadical.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRadical Live">
+  <meta property="og:title" content="VR webcam for OBS — QooCam 3 Ultra — VRadical Live">
+  <meta property="og:url" content="https://live.vradical.app/q3u/webcam.html">
+  <meta property="og:image" content="https://live.vradical.app/assets/vradical-live-icon.png">
+  <link rel="canonical" href="https://live.vradical.app/q3u/webcam.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <title>VR webcam for OBS — QooCam 3 Ultra — VRadical Live</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">VRadical Live</a>
+    <nav class="site-nav" aria-label="Guides">
+      <a href="./">QooCam 3 Ultra</a>
+      <a href="live.html">Go live from the camera</a><a href="settings.html">Live settings explained</a><a href="webcam.html" aria-current="page">VR webcam for OBS</a><a href="help.html">Heat and camera messages</a>
+    </nav>
+  </header>
+  <main class="page">
+    <a class="back" href="./">← QooCam 3 Ultra guides</a>
+    <h1><span class="num-badge">3</span>VR webcam for OBS</h1>
+
+    <section class="panel">
+      <h2>The camera as a VR source in OBS</h2>
+      <p class="sub">Over Wi-Fi: no cable and no extra software. The computer must be on the same network as the camera.</p>
+      <div class="step"><h3><span class="n">1</span>Turn on Webcam VR</h3><p>Camera settings → <strong>USB</strong> → <strong>Webcam VR</strong> (1). No cable is needed: this choice opens the picture to OBS.</p><div class="shot"><img src="img/usb-webcam.png" alt="Camera USB settings with Webcam VR selected" width="640" height="320"><span class="pin" style="left:91.4%;top:73.8%">1</span></div><p class="note">Then select the <strong>VRadical Live</strong> mode and a resolution. The camera shows the address for OBS, for example <strong>Webcam VR · OBS: http://192.168.1.110:38558</strong>.</p></div><div class="step"><h3><span class="n">2</span>Add the camera to OBS</h3><p>In OBS: <strong>Sources → + → Media Source</strong>, then fill in:</p><div class="obs"><div class="bar">Properties for “QooCam 3 Ultra”</div>
+          <div class="row"><span>Local File</span><span><span class="box"></span>unticked</span></div>
+          <div class="row"><span>Input</span><span class="val">http://192.168.1.110:38558/vr180</span></div>
+          <div class="row"><span>Input Format</span><span class="val">mpegts</span></div>
+          <div class="row"><span>Network Buffering</span><span class="val">1 MB</span></div>
+          <div class="row"><span>Reconnect Delay</span><span class="val">2 s</span></div></div>
+          <p class="note">Use the camera's own address, followed by <code>/vr180</code>, or <code>/vr135</code> for VR135, or <code>/fisheye</code>.</p>
+          <p class="note warn"><b>Mac:</b> when macOS asks whether OBS may find devices on your local network, click <strong>Allow</strong>. Missed it? System Settings → Privacy &amp; Security → Local Network → OBS on, then restart OBS.</p></div><div class="step"><h3><span class="n">3</span>Set the OBS canvas</h3><p><strong>Settings → Video</strong>: Base and Output resolution to the picture size, FPS to the camera's frame rate.</p><div class="table-wrap"><table>
+          <thead><tr><th>Camera</th><th>VR180</th><th>VR135</th></tr></thead>
+          <tbody><tr><td>4K</td><td>3840 × 1920</td><td>2880 × 1440</td></tr>
+          <tr><td>6K</td><td>5760 × 2880</td><td>4320 × 2160</td></tr>
+          <tr><td>8K</td><td>7680 × 4320</td><td>5760 × 2880</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>Is it working?</h2>
+      <ul class="check"><li>The camera shows <strong>Webcam VR on · 4K30 · VR180</strong>.</li><li>OBS shows the picture: two eyes side by side.</li></ul>
+      <details><summary>Start, pause and stop</summary><div><ul>
+        <li>The camera starts when OBS connects and stops 20 s after OBS lets go.</li>
+        <li><strong>REC</strong> on the camera pauses the webcam; REC again resumes.</li>
+        <li>New resolution: pause with REC, choose it, press REC, update the OBS canvas.</li>
+        <li>No picture one day? The router may have given the camera a new address: read it on the camera and correct the Input.</li></ul></div></details>
+      <details><summary>Over USB, for the steadiest picture</summary><div><ol>
+        <li>An empty file named <code>MACHINE_DEBUG</code> must be at the root of the camera's microSD card (the VRadical Q3U Installer explains how).</li>
+        <li>Connect a USB <em>data</em> cable and keep Webcam VR selected.</li>
+        <li>Open <code>Q3U-Webcam.command</code> (Mac) or <code>Q3U-Webcam-Windows.cmd</code> (Windows) from the installer and leave it open.</li>
+        <li>In OBS use <code>http://127.0.0.1:38558/vr180</code> as Input.</li></ol></div></details>
+      <p class="note warn"><b>Privacy:</b> while Webcam VR is selected, anyone on your Wi-Fi can open the picture. Choose another USB mode when you are done.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Then stream from OBS</h2>
+      <p class="sub">Add titles and scenes, then <strong>Settings → Stream</strong> with your platform's key, and <strong>Start Streaming</strong>. HEVC or AV1 if your platform accepts them.</p>
+    </section>
+
+    <nav class="pager"><a href="settings.html"><small>← Previous</small>Live settings explained</a><a class="next" href="help.html"><small>Next →</small>Heat and camera messages</a></nav>
+  </main>
+  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra, VRadical camera software 0.4.1. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
+</body>
+</html>
