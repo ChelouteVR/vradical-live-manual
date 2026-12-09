@@ -3,7 +3,7 @@
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "q3u"
-VERSION = "0.4.1"
+VERSION = "0.5.0"
 PAGES = [("live", "Go live from the camera"), ("settings", "Live settings explained"),
          ("webcam", "VR webcam for OBS"), ("help", "Heat and camera messages")]
 
@@ -85,20 +85,20 @@ def page(slug, title, desc, body, number=None):
 
 # ---------------------------------------------------------------- chapter home
 page("index", "QooCam 3 Ultra",
-     "VRadical Live on the KanDao QooCam 3 Ultra: go live in VR180, VR135 or Fisheye straight from the camera, or use it as a VR webcam in OBS.",
+     "VRadical Live on the KanDao QooCam 3 Ultra: go live in VR180, VR135 or fisheye (F180, F135, F120) straight from the camera, or use it as a VR webcam in OBS.",
      f"""
     <p class="lead">Stream live in VR straight from the camera, no phone needed, or use it as a VR webcam in OBS.</p>
     {shot("on-air", "QooCam 3 Ultra on air with the LIVE VR180 badge", [(390, 87, "On air in VR180")])}
     <h2 style="margin-top:34px">You need</h2>
     <div class="needs">
-      <div><b>VRadical {VERSION}</b>on a QooCam 3 Ultra with firmware V1.1.6.6, installed with the VRadical Q3U Installer.</div>
+      <div><b>VRadical {VERSION}</b>on a QooCam 3 Ultra with firmware V1.1.6.6, installed with VRadical Q3U Jailbreak or the VRadical Q3U Installer. Settings → About shows the version.</div>
       <div><b>Wi-Fi with Internet</b>preferably 5 GHz. Upload: 3 Mbit/s for 4K, up to 11 Mbit/s for 8K.</div>
       <div><b>A USB charger</b>a Live uses a lot of power: keep the camera plugged in for long sessions.</div>
     </div>
     <h2 style="margin-top:34px">Guides</h2>
     <div class="guides">
       <a class="guide" href="live.html"><span class="num-badge">1</span><div><h3>Go live from the camera</h3><p>Live mode, server, Start: on air in five steps.</p></div></a>
-      <a class="guide" href="settings.html"><span class="num-badge">2</span><div><h3>Live settings explained</h3><p>Resolutions, VR180, VR135 or Fisheye, sound, network.</p></div></a>
+      <a class="guide" href="settings.html"><span class="num-badge">2</span><div><h3>Live settings explained</h3><p>Resolutions, equirectangular or fisheye picture, sound, network.</p></div></a>
       <a class="guide" href="webcam.html"><span class="num-badge">3</span><div><h3>VR webcam for OBS</h3><p>The camera as a VR source in OBS, over Wi-Fi.</p></div></a>
       <a class="guide" href="help.html"><span class="num-badge">4</span><div><h3>Heat and camera messages</h3><p>The 85 °C stop, and what each message means.</p></div></a>
     </div>
@@ -119,10 +119,10 @@ page("live", "Go live from the camera",
             shot("resolutions", "Resolution menu of the Live mode", [(320, 196, "Tap to select"), (530, 190, "Tap to move")]) +
             '<p class="note"><b>Not sure?</b> 4K | 30p for long Lives, 6K or 8K for the sharpest picture. See <a href="settings.html">Live settings explained</a>.</p>')}
       {step(3, "Press REC and fill in the Live screen", "Type it once: the camera remembers everything for next time.",
-            shot("setup", "Live setup screen", [(626, 98, "1"), (626, 168, "2"), (276, 218, "3"), (440, 218, "4"), (524, 12, "5")]) +
+            shot("setup", "Live setup screen", [(626, 105, "1"), (380, 188, "2"), (620, 268, "3"), (500, 156, "4"), (522, 12, "5")]) +
             legend("<strong>Server URL</strong> from your platform, starting with <code>rtmp://</code> or <code>rtmps://</code>.",
                    "<strong>Stream key</strong> from your platform.",
-                   "<strong>Picture:</strong> VR180, VR135 or Fisheye.",
+                   "<strong>Picture:</strong> Fisheye F180, F135 or F120 on the first row, Equirectangular VR180 or VR135 on the second.",
                    "<strong>Camera sound</strong> on or off.",
                    "<strong>Start.</strong>") +
             '<details><summary>Server addresses</summary><div><ul>'
@@ -131,7 +131,7 @@ page("live", "Go live from the camera",
             '<li>Your own server: <code>rtmp://192.168.1.20:1935/live</code></li></ul></div></details>')}
       {step(4, "You are on air", "The camera measures your upload, connects, then shows <strong>Live on air</strong>.",
             shot("on-air", "Camera on air", [(390, 87, "1"), (428, 250, "2")]) +
-            legend("The badge names the picture sent: <strong>● LIVE VR180</strong>, VR135 or FISHEYE.",
+            legend("The badge names the picture sent: <strong>● LIVE VR180</strong>, VR135, FISHEYE (F180), F135 or F120.",
                    "Progress notices; then the orange timer counts the Live.") +
             '<p class="note">The screen shows no picture while streaming (<em>preview unavailable</em>): this is normal.</p>')}
       {step(5, "Stop", "Press <strong>REC</strong>. The camera ends the Live and shows its duration.",
@@ -140,17 +140,17 @@ page("live", "Go live from the camera",
 
     <section class="panel">
       <h2>Is it working?</h2>
-      {check("The badge shows <strong>● LIVE VR180</strong> (or VR135, FISHEYE).",
+      {check("The badge shows <strong>● LIVE VR180</strong> (or VR135, FISHEYE, F135, F120).",
              "The orange timer counts.",
              "Your platform or server shows the picture.",
-             "In VR180 and VR135 the horizon stays level when the camera tilts sideways.")}
+             "In every picture but Fisheye F180 the horizon stays level when the camera tilts sideways.")}
       <p class="note">A message instead? See <a href="help.html#messages">camera messages</a>.</p>
     </section>
 """, 1)
 
 # ---------------------------------------------------------------- 2. settings
 page("settings", "Live settings explained",
-     "Which resolution, picture and network to choose for a QooCam 3 Ultra live stream with VRadical.",
+     "Which resolution, picture (VR180, VR135, fisheye F180, F135 or F120) and network to choose for a QooCam 3 Ultra live stream with VRadical.",
      """
     <section class="panel">
       <h2>Resolution</h2>
@@ -161,7 +161,7 @@ page("settings", "Live settings explained",
           <tr><td><strong>4K | 30p</strong></td><td>3 Mbit/s or more</td><td>Low</td><td>Long Lives</td></tr>
           <tr><td><strong>4K | 60p</strong></td><td>4 Mbit/s or more</td><td>Medium</td><td>Fast motion</td></tr>
           <tr><td><strong>6K | 30p</strong></td><td>6 Mbit/s or more</td><td>Medium</td><td>Sharp picture</td></tr>
-          <tr><td><strong>6K | 50p</strong></td><td>8 Mbit/s or more</td><td>High · VR135 only</td><td>Sharp and smooth</td></tr>
+          <tr><td><strong>6K | 50p</strong></td><td>8 Mbit/s or more</td><td>High · VR135, F135 or F120</td><td>Sharp and smooth</td></tr>
           <tr><td><strong>8K | 30p</strong></td><td>11 Mbit/s or more</td><td>High</td><td>Sharpest picture</td></tr>
         </tbody></table></div>
       <p class="note"><b>6K and 8K</b> are sent in HEVC: YouTube accepts it, some servers do not. No picture on your platform? Use 4K.</p>
@@ -169,14 +169,23 @@ page("settings", "Live settings explained",
 
     <section class="panel">
       <h2>Picture</h2>
-      <p class="sub">Chosen on the Live screen, before Start.</p>
+      <p class="sub">Chosen on the Live screen, before Start: fisheyes on the first row, equirectangular pictures on the second. Left and right eye side by side.</p>
       <div class="cards3">
-        <div><b>VR180</b>Left and right eye side by side, 180° each. The standard VR180 picture, horizon kept level.</div>
-        <div><b>VR135</b>The central 135° of each eye: just as sharp, lighter to stream, cooler camera. Horizon kept level.</div>
-        <div><b>Fisheye</b>The two raw lens circles, for software that converts them itself.</div>
+        <div><b>Equirectangular VR180</b>180° each eye: the standard VR180 picture, horizon kept level.</div>
+        <div><b>Equirectangular VR135</b>The central 135° of each eye: just as sharp, lighter to stream, cooler camera. Horizon kept level.</div>
+        <div><b>Fisheye F180</b>The two raw lens circles, for software that converts them itself.</div>
+        <div><b>Fisheye F135</b>A square fisheye of 135° across each eye, horizon kept level. The corners, beyond 90° from the centre, are black.</div>
+        <div><b>Fisheye F120</b>A square fisheye of 120° across each eye that fills the square, horizon kept level.</div>
       </div>
-      <div class="step"><h3><span class="n">!</span>6K | 50p runs in VR135 only</h3><p>It would heat the camera too fast otherwise.</p>""" +
-     shot("setup-6k50", "Live setup in 6K 50p: VR135 only", [(220, 250, "VR135 only")]) + """</div>
+      <p class="note"><b>F135 and F120</b> suit platforms and players whose VR rooms expect a square fisheye per eye. Like VR135, they send 56 % of VR180's pixels.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Picture size</th><th>4K</th><th>6K</th><th>8K</th></tr></thead>
+        <tbody>
+          <tr><td>VR180</td><td>3840 × 1920</td><td>5760 × 2880</td><td>7680 × 4320</td></tr>
+          <tr><td>VR135, F135, F120</td><td>2880 × 1440</td><td>4320 × 2160</td><td>5760 × 2880</td></tr>
+        </tbody></table></div>
+      <div class="step"><h3><span class="n">!</span>6K | 50p: VR135, F135 or F120</h3><p>Fisheye F180 and VR180 are greyed out: they would heat the camera too fast.</p>""" +
+     shot("setup-6k50", "Live setup in 6K 50p: Fisheye F180 and Equirectangular VR180 greyed out", [(160, 268, "Greyed out in 6K50")]) + """</div>
       <p class="note"><b>Camera sound:</b> the camera's microphones in stereo. Off sends video only.</p>
     </section>
 
@@ -193,7 +202,7 @@ page("settings", "Live settings explained",
 
 # ---------------------------------------------------------------- 3. webcam
 page("webcam", "VR webcam for OBS",
-     "Use the QooCam 3 Ultra as a VR180 or VR135 source in OBS Studio over Wi-Fi, with VRadical.",
+     "Use the QooCam 3 Ultra as a VR180, VR135 or fisheye source in OBS Studio over Wi-Fi, with VRadical.",
      """
     <section class="panel">
       <h2>The camera as a VR source in OBS</h2>
@@ -208,11 +217,11 @@ page("webcam", "VR webcam for OBS",
           <div class="row"><span>Input Format</span><span class="val">mpegts</span></div>
           <div class="row"><span>Network Buffering</span><span class="val">1 MB</span></div>
           <div class="row"><span>Reconnect Delay</span><span class="val">2 s</span></div></div>
-          <p class="note">Use the camera's own address, followed by <code>/vr180</code>, or <code>/vr135</code> for VR135, or <code>/fisheye</code>.</p>
+          <p class="note">Use the camera's own address, followed by <code>/vr180</code>, or <code>/vr135</code>, <code>/fisheye</code> (F180), <code>/f135</code> or <code>/f120</code>. In 6K | 50p, <code>/vr180</code> and <code>/fisheye</code> give VR135.</p>
           <p class="note warn"><b>Mac:</b> when macOS asks whether OBS may find devices on your local network, click <strong>Allow</strong>. Missed it? System Settings → Privacy &amp; Security → Local Network → OBS on, then restart OBS.</p>""") +
      step(3, "Set the OBS canvas", "<strong>Settings → Video</strong>: Base and Output resolution to the picture size, FPS to the camera's frame rate.",
           """<div class="table-wrap"><table>
-          <thead><tr><th>Camera</th><th>VR180</th><th>VR135</th></tr></thead>
+          <thead><tr><th>Camera</th><th>VR180</th><th>VR135, F135, F120</th></tr></thead>
           <tbody><tr><td>4K</td><td>3840 × 1920</td><td>2880 × 1440</td></tr>
           <tr><td>6K</td><td>5760 × 2880</td><td>4320 × 2160</td></tr>
           <tr><td>8K</td><td>7680 × 4320</td><td>5760 × 2880</td></tr></tbody></table></div>""") + """
@@ -271,7 +280,7 @@ page("help", "Heat and camera messages",
         <div><strong>&lt; 80 °C</strong>needed to start again</div>
       </div>
       <p class="note"><b>The reading drops fast</b> once streaming stops, but the camera body stays hot and the next Live reaches 85 °C sooner. Let it cool a few minutes, or switch to 4K | 30p.</p>
-      <p class="note"><b>To stream longer:</b> 4K | 30p, VR135 rather than VR180, no case, no direct sun, and a small fan pointed at the camera.</p>
+      <p class="note"><b>To stream longer:</b> 4K | 30p, VR135, F135 or F120 rather than VR180, no case, no direct sun, and a small fan pointed at the camera.</p>
     </section>
 
     <section class="panel" id="messages">
@@ -288,7 +297,8 @@ page("help", "Heat and camera messages",
         <div><b>11 languages</b>The Live screens follow the camera's language.</div>
         <div><b>No copy on the card</b>A Live is not recorded on the microSD card: record it on your platform or in OBS.</div>
         <div><b>Recording unchanged</b>The Video mode records as before. Only the Live mode turns REC into a Live.</div>
-        <div><b>Factory software</b>The VRadical Q3U Installer restores it at any time; settings and files are kept.</div>
+        <div><b>Factory software</b>Restore in VRadical Q3U Jailbreak, or the VRadical Q3U Installer, brings it back at any time; settings and files are kept.</div>
+        <div><b>Updates</b>0.5.0 installs over an earlier VRadical (0.3.0 to 0.4.2); camera settings, calibration and card files are kept.</div>
       </div>
     </section>
 """, 4)

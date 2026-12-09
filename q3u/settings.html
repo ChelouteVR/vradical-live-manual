@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Which resolution, picture and network to choose for a QooCam 3 Ultra live stream with VRadical.">
+  <meta name="description" content="Which resolution, picture (VR180, VR135, fisheye F180, F135 or F120) and network to choose for a QooCam 3 Ultra live stream with VRadical.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="VRadical Live">
   <meta property="og:title" content="Live settings explained — QooCam 3 Ultra — VRadical Live">
@@ -36,7 +36,7 @@
           <tr><td><strong>4K | 30p</strong></td><td>3 Mbit/s or more</td><td>Low</td><td>Long Lives</td></tr>
           <tr><td><strong>4K | 60p</strong></td><td>4 Mbit/s or more</td><td>Medium</td><td>Fast motion</td></tr>
           <tr><td><strong>6K | 30p</strong></td><td>6 Mbit/s or more</td><td>Medium</td><td>Sharp picture</td></tr>
-          <tr><td><strong>6K | 50p</strong></td><td>8 Mbit/s or more</td><td>High · VR135 only</td><td>Sharp and smooth</td></tr>
+          <tr><td><strong>6K | 50p</strong></td><td>8 Mbit/s or more</td><td>High · VR135, F135 or F120</td><td>Sharp and smooth</td></tr>
           <tr><td><strong>8K | 30p</strong></td><td>11 Mbit/s or more</td><td>High</td><td>Sharpest picture</td></tr>
         </tbody></table></div>
       <p class="note"><b>6K and 8K</b> are sent in HEVC: YouTube accepts it, some servers do not. No picture on your platform? Use 4K.</p>
@@ -44,13 +44,22 @@
 
     <section class="panel">
       <h2>Picture</h2>
-      <p class="sub">Chosen on the Live screen, before Start.</p>
+      <p class="sub">Chosen on the Live screen, before Start: fisheyes on the first row, equirectangular pictures on the second. Left and right eye side by side.</p>
       <div class="cards3">
-        <div><b>VR180</b>Left and right eye side by side, 180° each. The standard VR180 picture, horizon kept level.</div>
-        <div><b>VR135</b>The central 135° of each eye: just as sharp, lighter to stream, cooler camera. Horizon kept level.</div>
-        <div><b>Fisheye</b>The two raw lens circles, for software that converts them itself.</div>
+        <div><b>Equirectangular VR180</b>180° each eye: the standard VR180 picture, horizon kept level.</div>
+        <div><b>Equirectangular VR135</b>The central 135° of each eye: just as sharp, lighter to stream, cooler camera. Horizon kept level.</div>
+        <div><b>Fisheye F180</b>The two raw lens circles, for software that converts them itself.</div>
+        <div><b>Fisheye F135</b>A square fisheye of 135° across each eye, horizon kept level. The corners, beyond 90° from the centre, are black.</div>
+        <div><b>Fisheye F120</b>A square fisheye of 120° across each eye that fills the square, horizon kept level.</div>
       </div>
-      <div class="step"><h3><span class="n">!</span>6K | 50p runs in VR135 only</h3><p>It would heat the camera too fast otherwise.</p><div class="shot"><img src="img/setup-6k50.png" alt="Live setup in 6K 50p: VR135 only" width="640" height="320"><span class="chip" style="left:34.4%;top:78.1%">VR135 only</span></div></div>
+      <p class="note"><b>F135 and F120</b> suit platforms and players whose VR rooms expect a square fisheye per eye. Like VR135, they send 56 % of VR180's pixels.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Picture size</th><th>4K</th><th>6K</th><th>8K</th></tr></thead>
+        <tbody>
+          <tr><td>VR180</td><td>3840 × 1920</td><td>5760 × 2880</td><td>7680 × 4320</td></tr>
+          <tr><td>VR135, F135, F120</td><td>2880 × 1440</td><td>4320 × 2160</td><td>5760 × 2880</td></tr>
+        </tbody></table></div>
+      <div class="step"><h3><span class="n">!</span>6K | 50p: VR135, F135 or F120</h3><p>Fisheye F180 and VR180 are greyed out: they would heat the camera too fast.</p><div class="shot"><img src="img/setup-6k50.png" alt="Live setup in 6K 50p: Fisheye F180 and Equirectangular VR180 greyed out" width="640" height="320"><span class="chip" style="left:25.0%;top:83.8%">Greyed out in 6K50</span></div></div>
       <p class="note"><b>Camera sound:</b> the camera's microphones in stereo. Off sends video only.</p>
     </section>
 
@@ -66,6 +75,6 @@
 
     <nav class="pager"><a href="live.html"><small>← Previous</small>Go live from the camera</a><a class="next" href="webcam.html"><small>Next →</small>VR webcam for OBS</a></nav>
   </main>
-  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra, VRadical camera software 0.4.1. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
+  <footer class="site-footer">VRadical Live user guides · QooCam 3 Ultra, VRadical camera software 0.5.0. QooCam is a trademark of KanDao; VRadical is not affiliated with KanDao.</footer>
 </body>
 </html>
